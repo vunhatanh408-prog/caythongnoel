@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cây thông Noel ASCII</title>
+<style>
+:root{--bg:#07080d;--fg:#f4ecd8;--card:#fff7e8;--ink:#3a1f14;--acc:#c0392b;--btn:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--card:#1a1d29;--ink:#f6e7c1;--acc:#ffd36e;--btn:#1a1d29}}
+:root[data-theme="dark"]{--card:#1a1d29;--ink:#f6e7c1;--acc:#ffd36e;--btn:#1a1d29}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--fg);font-family:"Be Vietnam Pro",system-ui,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+h1{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 16px);margin:0;text-align:center;font-size:17px;font-weight:600;letter-spacing:.04em;pointer-events:none}
+#hint{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);text-align:center;font-size:14px;opacity:.85;pointer-events:none}
+#card{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(4,5,10,.6);backdrop-filter:blur(4px)}
+#card[hidden]{display:none}
+.bx{max-width:340px;width:100%;background:var(--card);color:var(--ink);border-radius:18px;padding:26px 24px 22px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.5);animation:pop .35s ease-out}
+.bx b{display:block;font-size:18px;margin-bottom:12px}
+.bx p{margin:0 0 20px;font-size:17px;line-height:1.6}
+.bx button{font:inherit;font-size:15px;padding:10px 28px;border:0;border-radius:999px;background:var(--acc);color:var(--btn);cursor:pointer}
+@keyframes pop{from{transform:scale(.8);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.bx{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hint"></div>
+<div id="card" hidden><div class="bx"><b>🎁 Lời chúc dành cho bạn</b><p id="msg"></p><button id="ok">Đóng</button></div></div>
+<script>
+const $=id=>document.getElementById(id),cv=$('c'),g=cv.getContext('2d'),R=Math.random,TAU=Math.PI*2,RP=' .:-=+*#%@';
+const CH=b=>RP[Math.max(1,Math.min(9,b*9.99|0))];
+const SP=Math.sin(.4),CP=Math.cos(.4),D=24;
+let W,H,fs,cw,ch,cols,rows,K,zb,cb,cl,a=0,ca=1,sa=0,PX,PY,PD,off=0,opened=0,last=0,t0=0,hs=0;
+function rs(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);fs=Math.max(6,Math.min(9,W/62));g.font=fs+'px ui-monospace,Menlo,Consolas,monospace';g.textBaseline='top';cw=fs*.6;ch=fs;cols=Math.ceil(W/cw)+1;rows=Math.ceil(H/ch)+1;K=Math.min(W/15,H/16);zb=new Float32Array(cols*rows);cb=new Array(cols*rows);cl=new Array(cols*rows)}
+addEventListener('resize',rs);rs();
+function pr(x,y,z,rot){let X=x,Z=z;if(rot){X=x*ca-z*sa;Z=x*sa+z*ca}const yy=y*CP+Z*SP,zz=Z*CP-y*SP;PD=D+zz;const k=D/PD*K;PX=W/2+X*k;PY=H*.5-(yy-4.6)*k}
+function put(x,y,z,c,col,rot=true){pr(x,y,z,rot);if(PX<0||PY<0||PX>=W||PY>=H)return;const i=(PY/ch|0)*cols+(PX/cw|0);if(PD<zb[i]){zb[i]=PD;cb[i]=c;cl[i]=col}}
+const tree=[],orn=[],gar=[],star=[],ring=[],gifts=[],snow=[],fx=[];
+// ===== DAY THEM: 1500 -> 2800 hat / tang =====
+for(let i=0;i<5;i++){const y0=1.4+i*1.65,Rr=3.8-i*.65;for(let n=0;n<2800;n++){const t=1-Math.sqrt(R()),r=Rr*(1-t)+.05,th=R()*TAU;tree.push({x:r*Math.cos(th),y:y0+t*2.6,z:r*Math.sin(th),th,v:.6+R()*.4,h:105+R()*35});if(n%28==0){const r2=r*1.04+.1;orn.push({x:r2*Math.cos(th),y:y0+t*2.6,z:r2*Math.sin(th),h:[0,48,200,320,12][R()*5|0],ph:R()*9})}}}
+for(let n=0;n<500;n++){const th=R()*TAU;tree.push({x:.5*Math.cos(th),y:R()*1.6,z:.5*Math.sin(th),th,v:.7,h:25})}
+// ===== DAY DEN: 500 -> 900 =====
+for(let s=0;s<2;s++)for(let n=0;n<900;n++){const y=1.5+n/900*8.6,r=3.7*(1-(y-1.4)/9.4)+.35,th=y*3.1+s*Math.PI;gar.push({x:r*Math.cos(th),y,z:r*Math.sin(th),ph:R()*9})}
+[[1,0,0],[0,1,0],[0,0,1]].forEach(v=>[-1,1].forEach(sg=>{for(let n=0;n<9;n++){const d=sg*n*.13;star.push({x:v[0]*d,y:10.95+v[1]*d,z:v[2]*d})}}));
+// ===== DAT DAY HON: buoc .26 -> .14, goc .03 -> .018 =====
+for(let rr=3;rr<=7;rr+=.14)for(let th=0;th<TAU;th+=.018)if(Math.sin(th*(rr*3|0)+rr*4)>-.35)ring.push({x:rr*Math.cos(th),z:rr*Math.sin(th),r:rr,c:(rr*10|0)%2?'-':'='});
+for(let s=0;s<12;s++)for(let rr=3;rr<=7;rr+=.06)ring.push({x:rr*Math.cos(s*TAU/12),z:rr*Math.sin(s*TAU/12),r:rr,c:'='});
+// Them 1 lop dat phu cho kin
+for(let rr=3;rr<=7;rr+=.2)for(let th=0;th<TAU;th+=.05)ring.push({x:rr*Math.cos(th+.3),z:rr*Math.sin(th+.3),r:rr,c:'-'});
+const DR=['..............x.x..','...............xx..','................xxx','...........xx..xxxx','.xxxxxxxxxxxxxxxxx.','xxxxxxxxxxxxxxxxx..','.xxxxxxxxxxxxxx....','..xxxxxxxxxxxx.....','..xx..xx..xx..xx...','..xx..xx..xx..xx...','..x...x...x...x....'];
+for(let n=0;n<260;n++)snow.push({x:(R()-.5)*20,y:R()*13,z:(R()-.5)*20,v:.8+R()*1.4,p:R()*9});
+const WS=['Giáng sinh an lành! Chúc bạn một mùa đông thật ấm áp bên những người thương yêu.','Chúc bạn năm mới bình an, mọi dự định đều thành hiện thực ✨','Mong mọi điều tốt đẹp nhất sẽ tìm đến bạn, hôm nay và cả những ngày sau.','Chúc bạn luôn mỉm cười, khỏe mạnh và có thật nhiều niềm vui nhỏ mỗi ngày 🎄','Cảm ơn vì bạn đã luôn là chính mình. Merry Christmas! ❤️'];
+const GC=[355,210,140,290,40];
+[.5,1.95,3.3,4.45,5.5].forEach((an,i)=>{const w=1+R()*.35,h=.9+R()*.4,rd=[4.8,5.8,4.6,5.6,5.1][i],x=rd*Math.cos(an),z=rd*Math.sin(an),pts=[];
+// ===== HOP QUA DAY HON: 170 -> 320 =====
+for(let n=0;n<320;n++){let lx=(R()-.5)*w,lz=(R()-.5)*w,ly=R()*h;const f=R()*6|0;if(f<2)ly=h;else if(f<4)lx=w/2*(R()<.5?-1:1);else lz=w/2*(R()<.5?-1:1); pts.push({x:x+lx,y:ly,z:z+lz,top:ly==h,rb:Math.abs(lx)<w*.1||Math.abs(lz)<w*.1,lid:ly>h*.75,th:Math.atan2(lz,lx)})}
+for(let n=0;n<22;n++){const t=R()*TAU;pts.push({x:x+Math.cos(t)*.3,y:h+.15+R()*.2,z:z+Math.sin(t)*.3,top:1,rb:1,lid:1,th:0})}
+gifts.push({i,x,z,w,h,hue:GC[i],pts,open:0,lift:0,done:0,t0:11+i*.7,msg:WS[i],sx:0,sy:0,sr:0,sd:0})});
+function frame(ts){ if(!t0)t0=ts;const T=ts/1000,e=(ts-t0)/1000,dt=Math.min(.05,(ts-last)/1000||.016),ty=Math.min(1,Math.max(0,(e-3)/7))*11,rp=3+Math.min(1,Math.max(0,(e-.5)/3))*4.2;last=ts;if(!hs&&e>12){hs=1;hint()}a=T*.35+off;ca=Math.cos(a);sa=Math.sin(a); zb.fill(1e9);cb.fill(null); for(const p of ring)if(p.r<=rp)put(p.x,0,p.z,p.c,'hsl(48,55%,'+(45+p.r*3)+'%)'); for(const p of tree){if(p.y>ty)continue;const l=.5-.5*Math.sin(p.th+a+.6);put(p.x,p.y,p.z,CH(.3+.7*l*p.v),`hsl(${p.h},65%,${18+l*36}%)`)} for(const o of orn){if(e<8.5||o.y>ty)continue;const b=.6+.4*Math.sin(T*3+o.ph);put(o.x,o.y,o.z,b>.8?'@':'o',`hsl(${o.h},90%,${45+b*25}%)`)} for(const p of gar){if(e<8.5||p.y>ty)continue;const b=Math.sin(T*4+p.ph);put(p.x,p.y,p.z,b>0?'*':'+',`hsl(${(p.y*45+T*70)%360},95%,${55+b*15}%)`)} if(ty>10.9)for(const p of star)put(p.x,p.y,p.z,R()<.5?'*':'+',`hsl(50,100%,${65+R()*25}%)`); for(const q of gifts){if(e<q.t0){q.sr=0;continue}const dy=Math.max(0,1-(e-q.t0)*1.5)*4;q.lift+=(q.open-q.lift)*.07; for(const p of q.pts){const lit=p.top?.9:.5-.5*Math.sin(p.th+a+.6),yy=p.y+dy+(p.lid?q.lift*1.5:0); if(p.rb){const b=q.done?.8:.65+.35*Math.sin(T*4+q.i);put(p.x,yy,p.z,CH(b),`hsl(48,95%,${50+b*20}%)`)} else put(p.x,yy,p.z,CH(.45+lit*.5),`hsl(${q.hue},70%,${30+lit*30}%)`)} if(q.open)for(let n=0;n<3;n++)put(q.x+(R()-.5)*q.w*.6,q.h*.9+R()*q.lift*1.2,q.z+(R()-.5)*q.w*.6,'*','hsl(50,100%,75%)'); pr(q.x,q.h/2,q.z,1);q.sx=PX;q.sy=PY;q.sd=PD;q.sr=q.w*K*(D/PD)*.9+16} if(e>14){const al=Math.min(1,(e-14)/2);DR.forEach((s,r)=>{for(let c=0;c<s.length;c++)if(s[c]=='x')put((c-9.5)*.085,6.3-r*.1,-2.45,'#',`hsl(40,30%,${al*88}%)`)})} for(let i=fx.length-1;i>=0;i--){const f=fx[i];f.x+=f.vx;f.y+=f.vy;f.z+=f.vz;f.vy-=.006;f.l-=.012;if(f.l<=0){fx.splice(i,1);continue}put(f.x,f.y,f.z,f.l>.5?'*':'+',`hsl(${f.h},95%,70%)`)} for(const s of snow){s.y-=s.v*dt;s.x+=Math.sin(T+s.p)*.01;if(s.y<0)s.y=13;put(s.x,s.y,s.z,s.v>1.6?'*':'.','rgba(230,240,255,.85)',false)} g.fillStyle='#07080d';g.fillRect(0,0,W,H); for(let i=0;i<cb.length;i++){const c=cb[i];if(!c)continue;g.fillStyle=cl[i];const x=(i%cols)*cw,y=(i/cols|0)*ch;if(c=='-'||c=='=')g.fillRect(x,y+ch*.42,cw*.95,c=='='?ch*.3:ch*.16);else{const n=c=='o'?6:Math.max(1,RP.indexOf(c)),r=(.14+n/9*.36)*cw;g.fillRect(x+cw/2-r,y+ch/2-r,2*r,2*r)}} requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+function hint(){$('hint').textContent=opened<5?`Chạm vào hộp quà để mở 🎁 (${opened}/5)`:'Bạn đã mở hết quà! Chạm hộp quà bất kỳ để đọc lại 🎄'}
+function tap(x,y){let b=null;for(const q of gifts){if(Math.hypot(q.sx-x,q.sy-y)<q.sr&&(!b||q.sd<b.sd))b=q} if(!b)return;b.open=1;if(!b.done){b.done=1;opened++;hint();for(let n=0;n<50;n++)fx.push({x:b.x,y:b.h,z:b.z,vx:(R()-.5)*.1,vy:.06+R()*.14,vz:(R()-.5)*.1,l:1,h:[48,330,190,20][R()*4|0]})} setTimeout(()=>{$('msg').textContent=b.msg;$('card').hidden=false},450)}
+let dn=null; cv.addEventListener('pointerdown',e=>{dn={x:e.clientX,y:e.clientY,o:off,m:0}}); cv.addEventListener('pointermove',e=>{if(!dn)return;const dx=e.clientX-dn.x;dn.m=Math.max(dn.m,Math.abs(dx)+Math.abs(e.clientY-dn.y));off=dn.o+dx*.01}); cv.addEventListener('pointerup',e=>{if(dn&&dn.m<8)tap(e.clientX,e.clientY);dn=null}); $('ok').onclick=()=>{$('card').hidden=true}; $('card').addEventListener('click',e=>{if(e.target.id=='card')$('card').hidden=true});
+</script>
+</body>
+</html>
